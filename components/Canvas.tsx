@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { AppState } from '../types';
 import { IconRenderer } from './IconRenderer';
 import { useTypingEffect } from '../hooks/useTypingEffect';
+import { ARABIC_FONT_FAMILY } from '../constants';
 
 interface CanvasProps {
   state: AppState;
@@ -22,99 +23,141 @@ export const Canvas = forwardRef<HTMLDivElement, CanvasProps>(({ state }, ref) =
       style={{
         height: `${canvasHeight}px`,
         backgroundColor: theme.background,
-        fontFamily: "'IBM Plex Sans Arabic', sans-serif"
+        fontFamily: ARABIC_FONT_FAMILY
       }}
     >
       {/* Custom Scoped CSS */}
       <style>{`
         #export-canvas { ${customCSS} }
         .feature-item:hover {
-          box-shadow: 0 0 25px ${theme.glowColor};
+          box-shadow: 0 12px 40px ${theme.glowColor};
           border-color: ${theme.primary};
-          transform: translateY(-5px);
+          transform: translateY(-8px);
         }
       `}</style>
 
-      {/* Background Animated Waves */}
+      {/* Background Gradient Accent */}
       {showWaves && (
-        <div className="background-waves">
-          <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="waves-svg">
-            <path d="M0,500 C200,400 300,600 500,500 C700,400 800,600 1000,500 L1000,1000 L0,1000 Z" fill={theme.primary} fillOpacity="0.1">
-              <animate attributeName="d" dur="10s" repeatCount="indefinite" values="
-                M0,500 C200,400 300,600 500,500 C700,400 800,600 1000,500 L1000,1000 L0,1000 Z;
-                M0,500 C200,600 300,400 500,500 C700,600 800,400 1000,500 L1000,1000 L0,1000 Z;
-                M0,500 C200,400 300,600 500,500 C700,400 800,600 1000,500 L1000,1000 L0,1000 Z
-              " />
-            </path>
-          </svg>
+        <div className="background-gradient-accent">
+          <div 
+            className="gradient-orb gradient-orb-1"
+            style={{ backgroundColor: `${theme.primary}10` }}
+          />
+          <div 
+            className="gradient-orb gradient-orb-2"
+            style={{ backgroundColor: `${theme.primary}08` }}
+          />
         </div>
       )}
 
       {/* Main Content Card */}
       <div
-        className="content-card"
+        className="content-card-modern"
         style={{
           backgroundColor: theme.cardBg,
-          boxShadow: `0 0 60px ${theme.glowColor}`,
+          boxShadow: `0 20px 60px ${theme.glowColor}`,
           minHeight: `${canvasHeight - 160}px`
         }}
       >
+        {/* Decorative Top Border */}
+        <div 
+          className="card-top-accent"
+          style={{ backgroundColor: theme.primary }}
+        />
+
         {/* Header Section */}
-        <div className="card-header">
-          <h1 className="card-title" style={{ color: theme.textColor }}>
+        <div className="card-header-modern">
+          <div className="title-badge-wrapper">
+            <span 
+              className="title-badge"
+              style={{ 
+                backgroundColor: `${theme.primary}15`, 
+                color: theme.primary,
+                borderColor: `${theme.primary}30`
+              }}
+            >
+              التاجر الرقمي
+            </span>
+          </div>
+          <h1 className="card-title-modern" style={{ color: theme.textColor }}>
             {typedTitle}
           </h1>
-          <p className="card-subtitle" style={{ color: theme.textColor }}>
+          <p className="card-subtitle-modern" style={{ color: theme.textColor }}>
             {typedSubtitle}
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="features-grid">
+        <div className="features-grid-modern">
           {content.features.map((feature, idx) => (
             <div
               key={feature.id}
-              className="feature-item"
-              style={{ color: theme.primary }}
+              className="feature-item-modern"
+              style={{ borderColor: `${theme.primary}20` }}
             >
               <div
-                className="feature-icon-wrapper"
-                style={{ backgroundColor: `${theme.primary}15`, color: theme.primary }}
+                className="feature-icon-wrapper-modern"
+                style={{ 
+                  backgroundColor: `${theme.primary}15`, 
+                  color: theme.primary,
+                  boxShadow: `0 8px 24px ${theme.glowColor}`
+                }}
               >
                 <IconRenderer name={feature.icon} className="w-10 h-10" />
               </div>
-              <div className="feature-content">
-                <h3 className="feature-item-title" style={{ color: theme.textColor }}>
+              <div className="feature-content-modern">
+                <h3 className="feature-item-title-modern" style={{ color: theme.textColor }}>
                   {feature.title}
                 </h3>
-                <p className="feature-item-description" style={{ color: theme.textColor }}>
+                <p className="feature-item-description-modern" style={{ color: theme.textColor }}>
                   {feature.description}
                 </p>
+              </div>
+              <div 
+                className="feature-number"
+                style={{ 
+                  color: theme.primary,
+                  borderColor: `${theme.primary}30`
+                }}
+              >
+                {idx + 1}
               </div>
             </div>
           ))}
         </div>
 
         {/* Logo/Branding Footer */}
-        <div className="card-footer">
-          <div className="footer-brand">
-            <div className="footer-indicator" style={{ backgroundColor: theme.primary }} />
-            <span className="footer-text">RADAR INVESTOR</span>
+        <div className="card-footer-modern">
+          <div className="footer-brand-modern">
+            <div 
+              className="footer-indicator-modern" 
+              style={{ backgroundColor: theme.primary }} 
+            />
+            <span className="footer-text-modern" style={{ color: theme.textColor }}>
+              التاجر الرقمي
+            </span>
           </div>
           {logo ? (
             <img src={logo} alt="Logo" className="footer-logo-image" />
           ) : (
-            <div className="footer-logo">
-              <span style={{ color: theme.primary }}>رادار</span>
-              <span className="text-white">المستثمر</span>
+            <div className="footer-logo-modern">
+              <span style={{ color: theme.primary }}>التاجر</span>
+              <span style={{ color: theme.textColor }}>الرقمي</span>
             </div>
           )}
         </div>
       </div>
 
       {/* Slide Index UI */}
-      <div className="slide-index">
-        01 / 05
+      <div 
+        className="slide-index-modern"
+        style={{ 
+          backgroundColor: `${theme.background}E8`,
+          borderColor: `${theme.primary}30`,
+          color: theme.textColor
+        }}
+      >
+        <span style={{ color: theme.primary }}>01</span> / 05
       </div>
     </div>
   );

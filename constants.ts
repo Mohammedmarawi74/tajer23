@@ -28,33 +28,66 @@ export const DEFAULT_CONTENT: SlideContent = {
 
 export const THEMES: Theme[] = [
   {
-    id: "radar-dark",
-    name: "رادار المستثمر (افتراضي)",
-    primary: "#10b981", // Emerald 500
+    id: "al-tajer-light",
+    name: "التاجر الرقمي (فاتح)",
+    primary: "#2563EB", // Electric Blue
+    secondary: "#1E40AF",
+    background: "#FFFFFF",
+    cardBg: "#FFFFFF",
+    textColor: "#0F172A", // Charcoal Black
+    glowColor: "rgba(37, 99, 235, 0.15)"
+  },
+  {
+    id: "al-tajer-gray",
+    name: "التاجر الرقمي (رمادي)",
+    primary: "#2563EB", // Electric Blue
+    secondary: "#1E40AF",
+    background: "#F8FAFC", // Light Gray
+    cardBg: "#FFFFFF",
+    textColor: "#0F172A", // Charcoal Black
+    glowColor: "rgba(37, 99, 235, 0.15)"
+  },
+  {
+    id: "al-tajer-dark",
+    name: "التاجر الرقمي (داكن)",
+    primary: "#2563EB", // Electric Blue
+    secondary: "#1E40AF",
+    background: "#0F172A",
+    cardBg: "#1E293B",
+    textColor: "#FFFFFF",
+    glowColor: "rgba(37, 99, 235, 0.25)"
+  },
+  {
+    id: "mint-fresh",
+    name: "نعناع منعش",
+    primary: "#10B981", // Mint Green
     secondary: "#059669",
-    background: "#0a0c10",
-    cardBg: "rgba(23, 27, 34, 0.8)",
-    textColor: "#ffffff",
-    glowColor: "rgba(16, 185, 129, 0.2)"
+    background: "#FFFFFF",
+    cardBg: "#FFFFFF",
+    textColor: "#0F172A",
+    glowColor: "rgba(16, 185, 129, 0.15)"
   },
   {
-    id: "ocean-deep",
-    name: "محيط عميق",
-    primary: "#3b82f6", // Blue 500
-    secondary: "#2563eb",
-    background: "#0f172a",
-    cardBg: "rgba(30, 41, 59, 0.8)",
-    textColor: "#f8fafc",
-    glowColor: "rgba(59, 130, 246, 0.2)"
+    id: "purple-soft",
+    name: "بنفسجي ناعم",
+    primary: "#A855F7", // Soft Purple
+    secondary: "#9333EA",
+    background: "#F8FAFC",
+    cardBg: "#FFFFFF",
+    textColor: "#0F172A",
+    glowColor: "rgba(168, 85, 247, 0.15)"
   },
   {
-    id: "royal-purple",
-    name: "ملكي أرجواني",
-    primary: "#a855f7", // Purple 500
-    secondary: "#9333ea",
-    background: "#1e1b4b",
-    cardBg: "rgba(49, 46, 129, 0.8)",
-    textColor: "#ffffff",
-    glowColor: "rgba(168, 85, 247, 0.2)"
+    id: "orange-alert",
+    name: "برتقالي تنبيهي",
+    primary: "#F97316", // Orange
+    secondary: "#EA580C",
+    background: "#FFFFFF",
+    cardBg: "#FFFFFF",
+    textColor: "#0F172A",
+    glowColor: "rgba(249, 115, 22, 0.15)"
   }
 ];
+
+// Font family for Arabic text
+export const ARABIC_FONT_FAMILY = "'Tajawal', 'Cairo', 'Almarai', sans-serif";
