@@ -9,7 +9,7 @@
   overflow: hidden;
   user-select: none;
   direction: rtl;
-  font-family: 'Tajawal', 'Cairo', 'Almarai', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
 }
 
 .main-workspace {
@@ -347,7 +347,7 @@
   color: #f8fafc;
   outline: none;
   transition: all 0.2s;
-  font-family: 'Tajawal', 'Cairo', 'Almarai', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
 }
 
 .input-field:focus,
@@ -445,7 +445,7 @@
   border: none;
   outline: none;
   color: #f8fafc;
-  font-family: 'Tajawal', 'Cairo', 'Almarai', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
 }
 
 .feature-title-input {
@@ -731,7 +731,7 @@
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
-  font-family: 'Tajawal', 'Cairo', 'Almarai', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
 }
 
 /* Background Gradient Orbs */
@@ -874,8 +874,9 @@
 }
 
 .feature-item-modern:hover {
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
   transform: translateY(-6px) scale(1.01);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .feature-icon-wrapper-modern {

@@ -93,7 +93,11 @@ export const Canvas = forwardRef<HTMLDivElement, CanvasProps>(({ state }, ref) =
             <div
               key={feature.id}
               className="feature-item-modern"
-              style={{ borderColor: `${theme.primary}20` }}
+              style={{
+                borderColor: `${theme.primary}60`,
+                boxShadow: `0 12px 48px ${theme.glowColor}60, inset 0 1px 0 ${theme.primary}20`,
+                background: `linear-gradient(135deg, rgba(37,99,235,0.08) 0%, rgba(255,255,255,0.02) 100%)`
+              }}
             >
               <div
                 className="feature-icon-wrapper-modern"
@@ -129,22 +133,25 @@ export const Canvas = forwardRef<HTMLDivElement, CanvasProps>(({ state }, ref) =
         {/* Logo/Branding Footer */}
         <div className="card-footer-modern">
           <div className="footer-brand-modern">
-            <div 
-              className="footer-indicator-modern" 
-              style={{ backgroundColor: theme.primary }} 
+            <div
+              className="footer-indicator-modern"
+              style={{ backgroundColor: theme.primary }}
             />
-            <span className="footer-text-modern" style={{ color: theme.textColor }}>
-              التاجر الرقمي
-            </span>
+           <span 
+  className="footer-text-modern" 
+  style={{ 
+    color: theme.textColor, 
+    fontWeight: 'bold', 
+    WebkitTextStroke: `1px ${theme.textColor}` 
+  }}
+>
+  منصة التاجر
+</span>
+
           </div>
-          {logo ? (
-            <img src={logo} alt="Logo" className="footer-logo-image" />
-          ) : (
-            <div className="footer-logo-modern">
-              <span style={{ color: theme.primary }}>التاجر</span>
-              <span style={{ color: theme.textColor }}>الرقمي</span>
-            </div>
-          )}
+          <div className="footer-logo-modern">
+            <span style={{ color: theme.textColor }}>dtajer.com</span>
+          </div>
         </div>
       </div>
 
